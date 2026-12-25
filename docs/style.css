@@ -44,6 +44,7 @@ body {
     sans-serif;
 }
 main {
+  overflow-wrap: anywhere;
   max-width: 980px;
   margin: 0 auto;
   padding: 24px 16px 48px;
@@ -52,7 +53,7 @@ h1 {
   font-size: clamp(26px, 7.4vw, 38px);
   line-height: 1.12;
   letter-spacing: -0.02em;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   margin: 0 0 8px;
   text-wrap: balance;
 }
@@ -205,6 +206,8 @@ fieldset {
   cursor: pointer;
 }
 .segment span {
+  text-align: center;
+  font-size: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -287,7 +290,7 @@ button {
 #titel {
   font-size: 26px;
   margin: 0;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 #ergebnis > section > h2 {
   font-size: 22px;
@@ -347,7 +350,7 @@ dd span {
   font-size: 20px;
   line-height: 1.25;
   margin: 0 0 4px;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   hyphens: auto;
 }
 @media (min-width: 860px) {
@@ -377,7 +380,7 @@ h4 {
 .kompetenzen li {
   position: relative;
   padding: 2px 0 2px 24px;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   hyphens: auto;
 }
 .kompetenzen li::before {
@@ -541,7 +544,7 @@ line.eigen {
 }
 .liste .name {
   font-weight: 600;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   min-width: 0;
 }
 .liste strong {
@@ -572,7 +575,7 @@ line.eigen {
 }
 .balken .name {
   min-width: 0;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   hyphens: auto;
 }
 .balken strong {

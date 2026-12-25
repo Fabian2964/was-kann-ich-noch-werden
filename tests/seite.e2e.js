@@ -78,7 +78,15 @@ test("320 Pixel ohne seitliches Rollen", async ({ page }) => {
   await oeffne(page, "/#beruf=81302&ort=07");
   await page.locator(".methodik summary").click();
   await page.locator("#mehr").click();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  // Die Fehlermeldung nennt gleich die Elemente, die überstehen.
+  const zuBreit = await page.evaluate(() =>
+    document.documentElement.scrollWidth <= 320
+      ? []
+      : [...document.querySelectorAll("main *")]
+          .filter(e => e.getBoundingClientRect().right > 320)
+          .map(e => `${e.tagName} ${e.id} ${e.textContent.slice(0, 40)}`),
+  );
+  expect(zuBreit).toEqual([]);
 });
 
 test("warnt selbst vor veralteten Zahlen", async ({ page }) => {
