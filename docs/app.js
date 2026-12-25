@@ -435,7 +435,11 @@ function zeige() {
   zeigePraxis();
   const p = new URLSearchParams({ beruf, titel: gewaehlterTitel });
   if (region()) p.set("ort", ort());
-  history.replaceState(null, "", `#${p}`);
+  try {
+    history.replaceState(null, "", `#${p}`);
+  } catch {
+    // In manchen eingebetteten Rahmen gesperrt. Die Seite funktioniert auch ohne Adresse.
+  }
 }
 
 function ausAdresse() {
