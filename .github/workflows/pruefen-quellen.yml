@@ -1,0 +1,35 @@
+name: Quellen und Prüftermine
+
+on:
+  push:
+    branches-ignore: [main]
+    paths: [skripte/laden.py, skripte/bauen.py, .github/workflows/pruefen-quellen.yml]
+  schedule:
+    - cron: "41 5 1 * *" # am Monatsersten
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Schlägt fehl und meldet sich damit per Mail, wenn von Hand gepflegte Werte zu prüfen sind.
+  termine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 skripte/pruefen.py --faellig
+
+  # Probelauf: Lassen sich alle Quellen von GitHub aus laden und aufbereiten? Veröffentlicht nichts.
+  probelauf:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python skripte/laden.py
+      - run: python skripte/bauen.py
+      - run: python skripte/pruefen.py

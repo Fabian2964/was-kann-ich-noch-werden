@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Beruf eingeben und sehen: verwandte Berufe nach Fähigkeiten, Gehalt, Nachfrage in Ihrem Bundesland und KI-Betroffenheit.">
+<title>Neuorientierungs-Check: Was kann ich noch werden?</title>
+<link rel="icon" href="symbol.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>Was kann ich noch werden?</h1>
+  <p>Ihr Können ist auch in anderen Berufen gefragt. Sehen Sie, wohin es passt, was dort verdient wird und wo Leute fehlen.</p>
+</header>
+<p id="warnung" class="karte warnung" role="status" hidden></p>
+<form id="form" autocomplete="off" novalidate>
+  <div class="suche">
+    <label for="beruf">Ihr heutiger Beruf</label>
+    <input id="beruf" type="text" role="combobox" aria-expanded="false" aria-controls="treffer" aria-autocomplete="list" aria-describedby="suche-status" enterkeyhint="search" spellcheck="false" placeholder="z. B. Journalistin oder Mechatroniker">
+    <ul id="treffer" role="listbox" aria-label="Vorschläge" hidden></ul>
+    <p id="suche-status" class="hinweis" role="status"></p>
+  </div>
+  <div class="orte">
+    <div><label for="land">Bundesland</label><select id="land"><option value="">Deutschland</option></select></div>
+    <div id="kreisfeld" hidden><label for="kreis">Kreis oder Stadt</label><select id="kreis"></select></div>
+  </div>
+  <div id="beispiele" class="beispiele" role="group" aria-label="Beispiele"></div>
+</form>
+
+<div id="ergebnis" hidden>
+<section class="karte" aria-labelledby="titel">
+  <p class="dach">Ihr Ausgangspunkt</p>
+  <h2 id="titel" tabindex="-1"></h2>
+  <p id="gruppe" class="hinweis"></p>
+  <dl id="eigen" class="werte"></dl>
+  <p id="eigen-feld"></p>
+  <p id="grob" class="hinweis" hidden>Für Ihren Beruf gibt es im europäischen Kompetenzverzeichnis keinen genau passenden Eintrag. Wir vergleichen deshalb die ganze Berufsgruppe, das ist ungenauer.</p>
+</section>
+
+<section aria-labelledby="wegweiser-titel">
+  <h2 id="wegweiser-titel">Ihr Wegweiser: drei Richtungen</h2>
+  <p id="wegweiser-text" class="hinweis"></p>
+  <div id="wegweiser" class="drei"></div>
+  <div class="knoepfe">
+    <button type="button" id="teilen" class="knopf">Link kopieren</button>
+    <button type="button" id="drucken" class="knopf">Drucken oder als PDF sichern</button>
+    <span id="teilen-status" class="hinweis" role="status"></span>
+  </div>
+</section>
+
+<section class="karte" id="alle" aria-labelledby="alle-titel">
+  <h2 id="alle-titel">Alle verwandten Berufe</h2>
+  <figure id="bild" class="bild"></figure>
+  <fieldset>
+    <legend>Zuerst zeigen</legend>
+    <div class="segment">
+      <label><input type="radio" name="sortierung" value="nah" checked><span>Ähnlich</span></label>
+      <label><input type="radio" name="sortierung" value="gehalt"><span>Gehalt</span></label>
+      <label><input type="radio" name="sortierung" value="gefragt"><span>Gefragt</span></label>
+      <label><input type="radio" name="sortierung" value="ki"><span>Wenig KI</span></label>
+    </div>
+  </fieldset>
+  <label class="haken"><input type="checkbox" id="niveau"> <span>Nur Berufe auf meinem Niveau</span></label>
+  <p id="liste-status" class="hinweis" role="status"></p>
+  <ul id="liste" class="liste"></ul>
+  <button type="button" id="mehr" class="knopf" hidden>Weitere anzeigen</button>
+</section>
+
+<div class="spalten">
+<section class="karte" id="praxis" aria-labelledby="praxis-titel">
+  <h2 id="praxis-titel">Wohin andere tatsächlich wechseln</h2>
+  <p id="praxis-text"></p>
+  <ul id="praxis-liste" class="balken"></ul>
+  <p id="praxis-hinweis" class="hinweis"></p>
+</section>
+<section class="karte" aria-labelledby="schritte-titel">
+  <h2 id="schritte-titel">Nächste Schritte</h2>
+  <ul class="schritte">
+    <li><a href="https://mein-now.de/privatpersonen/weiterbildungen">Weiterbildungen suchen</a><span>Kurse und Abschlüsse im Portal „mein NOW“</span></li>
+    <li><a href="https://mein-now.de/privatpersonen/foerderungen">Förderung prüfen</a><span>Zuschüsse von Bund, Ländern und Arbeitsagentur</span></li>
+    <li><a href="https://mein-now.de/privatpersonen/beratung">Beratung finden</a><span>Kostenlose Stellen in Ihrer Region</span></li>
+    <li><a href="https://fabian2964.github.io/ki-beruf/">KI-Job-Check</a><span>Welche Aufgaben KI in Ihrem Beruf übernehmen kann</span></li>
+  </ul>
+  <p class="hinweis">Dieser Check gibt Orientierung. Er ersetzt keine Berufsberatung.</p>
+</section>
+</div>
+</div>
+
+<details class="methodik">
+  <summary>So rechnen wir, Quellen und Grenzen</summary>
+  <h2>Verwandte Berufe</h2>
+  <p>Grundlage ist ESCO, das Verzeichnis der Europäischen Kommission für Berufe und Kompetenzen. Es beschreibt rund 2.900 Berufe mit ihren wichtigen und weiteren Kompetenzen. Wir vergleichen das Profil Ihres Berufs mit allen anderen. Seltene gemeinsame Kompetenzen zählen dabei mehr als solche, die fast jeder Beruf verlangt.</p>
+  <p>Den Weg von der deutschen Berufsbezeichnung zu ESCO geben der amtliche Umsteigeschlüssel der Bundesagentur für Arbeit und gleiche Berufsnamen vor. Berufe, bei denen beides nicht zusammenpasst, empfehlen wir nicht. Ebenso fehlen Berufe ohne verlässliches Gehalt oder mit weniger als 100 gemeldeten Stellen im Jahr.</p>
+  <h2>Die drei Richtungen</h2>
+  <ul>
+    <li><strong>Am nächsten dran:</strong> die größte Ähnlichkeit der Kompetenzen.</li>
+    <li><strong>Mehr Gehalt:</strong> das höchste mittlere Gehalt unter den bis zu zwölf ähnlichsten Berufen, mindestens 3 Prozent über Ihrem. Berufe, die viel weniger passen als der ähnlichste, zählen nicht mit.</li>
+    <li><strong>Am stärksten gefragt:</strong> die wenigsten Arbeitslosen je gemeldeter Stelle in Ihrem Bundesland, bei mindestens zehn Stellen. Reicht es dafür im Land nicht, zählt ganz Deutschland.</li>
+  </ul>
+  <p>Vorgeschlagen werden Berufe auf Ihrem Niveau oder eine Stufe höher. Gibt es davon weniger als drei, kommt die Stufe darunter hinzu. Leitungspositionen stehen nur in der Liste.</p>
+  <h2>Gehalt</h2>
+  <p>Gezeigt wird das mittlere Bruttomonatsgehalt für Vollzeit ohne Sonderzahlungen: Die Hälfte verdient mehr, die Hälfte weniger. Für einzelne Berufe gibt es amtliche Werte nur bundesweit. Für Ihren Kreis oder Ihr Land zeigen wir deshalb das ganze Berufsfeld aus der Entgeltstatistik der Bundesagentur. Beide Statistiken messen etwas anders und sind nicht direkt vergleichbar.</p>
+  <h2>Nachfrage</h2>
+  <p>Gezählt werden Stellen, die Betriebe der Bundesagentur gemeldet haben. Viele Stellen werden nicht gemeldet. „Engpass“ heißt: Die Bundesagentur sieht mindestens 2,0 von 3 Punkten in ihrer Engpassanalyse, ab 1,5 Punkten steht der Beruf unter Beobachtung. Für Länder gilt das Urteil für die ganze Berufsgruppe. Einige Länder wertet sie gemeinsam aus, etwa Hamburg mit Schleswig-Holstein. Kranken- und Altenpflege lassen sich in der Statistik seit 2020 nicht mehr sauber trennen.</p>
+  <h2>KI</h2>
+  <p>Der Index der Internationalen Arbeitsorganisation schätzt, wie viele Aufgaben eines Berufs generative KI übernehmen könnte. Er sagt keinen Stellenabbau voraus.</p>
+  <h2>Grenzen</h2>
+  <ul>
+    <li>ESCO beschreibt typische Berufe in Europa. Ihre Erfahrung, Zeugnisse und Interessen kennt der Check nicht.</li>
+    <li>Ob Sie wechseln können, hängt oft von einem Abschluss ab. Bei gesetzlich geschützten Berufen weisen wir darauf hin, die Liste ist nicht vollständig.</li>
+    <li>Beamte, Selbstständige und Minijobs fehlen in den meisten Zahlen.</li>
+    <li>Die deutschen Bezeichnungen der Kompetenzen stammen aus ESCO und klingen teils sperrig.</li>
+  </ul>
+  <h2>Quellen</h2>
+  <ul id="quellen" class="quellen"></ul>
+  <p id="geprueft"></p>
+  <p>Dieser Dienst verwendet die ESCO-Klassifikation der Europäischen Kommission. Die Zuordnungen und Auswertungen sind eigene Berechnungen und nicht von den genannten Stellen geprüft.</p>
+  <p>Ihre Eingaben bleiben auf Ihrem Gerät. Keine Cookies, keine Statistik.</p>
+</details>
+</main>
+<noscript><p class="karte warnung">Der Check braucht JavaScript.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

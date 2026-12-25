@@ -1,0 +1,97 @@
+{
+  "pruefenBis": "2027-06-30",
+  "reglementiert": {
+    "quelle": "reglementiert",
+    "titel": [
+      "Arzt/Ärztin", "Facharzt/-ärztin - Innere Medizin", "Arzt/Ärztin - Chirurgie", "Zahnarzt/-ärztin", "Tierarzt/Tierärztin",
+      "Apotheker/in", "Pharmazeutisch-technische/r Assistent/in", "Psychologische/r Psychotherapeut/in", "Psychotherapeut/in",
+      "Gesundheits- und Krankenpfleger/in", "Altenpfleger/in", "Hebamme", "Notfallsanitäter/in",
+      "Physiotherapeut/in", "Ergotherapeut/in", "Logopäde/Logopädin", "Diätassistent/in", "Podologe/Podologin",
+      "Erzieher/in", "Heilerziehungspfleger/in", "Heilpädagoge/-pädagogin", "Sozialarbeiter/in", "Sozialpädagoge/-pädagogin",
+      "Lehrer/in", "Grundschullehrer/in", "Gymnasiallehrer/in", "Berufsschullehrer/in", "Förderschullehrer/in", "Sonderschullehrer/in", "Fahrlehrer/in",
+      "Rechtsanwalt/Rechtsanwältin", "Patentanwalt/-anwältin", "Steuerberater/in", "Wirtschaftsprüfer/in",
+      "Architekt/in", "Innenarchitekt/in", "Landschaftsarchitekt/in", "Stadtplaner/in", "Fluglotse/Fluglotsin", "Lebensmittelchemiker/in"
+    ]
+  },
+  "quellen": {
+    "verdienste": {
+      "titel": "Statistisches Bundesamt: Verdiensterhebung, Tabelle 62361-03 im Statistischen Bericht „Verdienste“",
+      "url": "https://www.destatis.de/DE/Themen/Arbeit/Verdienste/Verdienste-Branche-Berufe/_inhalt.html",
+      "zweck": "Mittleres Bruttogehalt je Beruf, Vollzeit, bundesweit",
+      "lizenz": "Datenlizenz Deutschland Namensnennung 2.0",
+      "rolle": "Hauptdaten",
+      "rhythmus": "jährlich",
+      "maxAlterMonate": 24
+    },
+    "arbeitsmarkt": {
+      "titel": "Statistik der Bundesagentur für Arbeit: Arbeitsmarkt nach Berufen",
+      "url": "https://statistik.arbeitsagentur.de/SiteGlobals/Forms/Suche/Einzelheftsuche/Einzelheftsuche_Formular.html?topic_f=berufe-heft-kldb2010",
+      "zweck": "Gemeldete Stellen und Arbeitslose je Beruf und Land",
+      "lizenz": "Nutzung mit Quellenangabe, eigene Berechnungen kenntlich",
+      "rolle": "Hauptdaten",
+      "rhythmus": "monatlich",
+      "maxAlterMonate": 3
+    },
+    "engpass": {
+      "titel": "Statistik der Bundesagentur für Arbeit: Fachkräfteengpassanalyse",
+      "url": "https://statistik.arbeitsagentur.de/SiteGlobals/Forms/Suche/Einzelheftsuche/Einzelheftsuche_Formular.html?topic_f=fachkraefte-engpassanalyse",
+      "zweck": "Engpassberufe in Bund und Ländern",
+      "lizenz": "Nutzung mit Quellenangabe",
+      "rolle": "Hauptdaten",
+      "rhythmus": "jährlich",
+      "maxAlterMonate": 24
+    },
+    "entgelt": {
+      "titel": "Statistik der Bundesagentur für Arbeit: Sozialversicherungspflichtige Bruttoarbeitsentgelte, Tabelle 8.4",
+      "url": "https://statistik.arbeitsagentur.de/SiteGlobals/Forms/Suche/Einzelheftsuche/Einzelheftsuche_Formular.html?topic_f=beschaeftigung-entgelt-entgelt",
+      "zweck": "Mittleres Gehalt im Berufsfeld je Land und Kreis",
+      "lizenz": "Nutzung mit Quellenangabe",
+      "rolle": "Hauptdaten",
+      "rhythmus": "jährlich",
+      "maxAlterMonate": 24
+    },
+    "wechsel": {
+      "titel": "Statistik der Bundesagentur für Arbeit: Berufsspezifische Arbeitslosenquoten und berufliche Mobilität",
+      "url": "https://statistik.arbeitsagentur.de/SiteGlobals/Forms/Suche/Einzelheftsuche/Einzelheftsuche_Formular.html?topic_f=berufsspezifische-aloquoten",
+      "zweck": "Wohin Arbeitslose tatsächlich wechseln",
+      "lizenz": "Nutzung mit Quellenangabe, eigene Berechnungen kenntlich",
+      "rolle": "Hauptdaten",
+      "rhythmus": "jährlich",
+      "maxAlterMonate": 24
+    },
+    "esco": {
+      "titel": "Europäische Kommission: ESCO, Klassifikation für Fähigkeiten, Kompetenzen und Berufe",
+      "url": "https://esco.ec.europa.eu/de/use-esco",
+      "zweck": "Kompetenzen je Beruf, Grundlage der Verwandtschaft",
+      "lizenz": "Weiterverwendung mit Quellenangabe (Beschluss 2011/833/EU)",
+      "rolle": "Ergänzung",
+      "rhythmus": "unregelmäßig, hier Datum des Abrufs"
+    },
+    "ilo": {
+      "titel": "Internationale Arbeitsorganisation (ILO): Working Paper 140, Generative AI and Jobs, Tabelle A1",
+      "url": "https://webapps.ilo.org/static/english/intserv/working-papers/wp140/index.html",
+      "zweck": "Wie stark generative KI einen Beruf betrifft",
+      "lizenz": "CC BY 4.0",
+      "rolle": "Ergänzung",
+      "rhythmus": "unregelmäßig, bisher 2023 und 2025"
+    },
+    "klassifikation": {
+      "titel": "Bundesagentur für Arbeit: Klassifikation der Berufe 2010 (Fassung 2020), Berufsverzeichnis und Umsteigeschlüssel zu ISCO-08",
+      "url": "https://statistik.arbeitsagentur.de/DE/Navigation/Grundlagen/Klassifikationen/Klassifikation-der-Berufe/KldB2010-Fassung2020/Arbeitsmittel/Arbeitsmittel-Nav.html",
+      "zweck": "Berufsnamen, Anforderungsniveau, Zuordnung zu ESCO und ILO",
+      "lizenz": "Nutzung mit Quellenangabe",
+      "rolle": "Ergänzung",
+      "rhythmus": "bei Änderungen",
+      "stand": "2026-01"
+    },
+    "reglementiert": {
+      "titel": "Land Berlin: Verzeichnis der reglementierten Berufe",
+      "url": "https://www.berlin.de/ea/ihr-anliegen/berufsanerkennung/verzeichnis-reglementierte-berufe/artikel.892789.php",
+      "zweck": "Hinweis auf gesetzlich geschützte Berufe",
+      "lizenz": "nur Verweis",
+      "rolle": "Ergänzung",
+      "rhythmus": "von Hand geprüft",
+      "stand": "2024-03"
+    }
+  }
+}
