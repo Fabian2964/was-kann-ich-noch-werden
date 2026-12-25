@@ -79,3 +79,9 @@ test("Suche findet weibliche Formen, Umlaute und exakte Treffer zuerst", () => {
   assert.equal(suche(titel, "baecker")[0].beruf, "2");
   assert.deepEqual(suche(titel, "b"), []);
 });
+
+test("Kein zweiter Vorschlag mit demselben Kompetenzprofil", () => {
+  const doppelt = liste.map(v => ({ ...v, g: [v.k === "30002" ? "20002" : v.k], n: [] }));
+  const w = R.wegweiser("10002", doppelt, berufe, k => ({ stellen: 20, jeStelle: berufe[k].x }));
+  assert.equal(w.gehalt.k, "40002");
+});

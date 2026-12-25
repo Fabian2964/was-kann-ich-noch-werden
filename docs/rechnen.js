@@ -77,8 +77,11 @@ export function wegweiser(kennung, liste, berufe, nachfrageVon) {
   auswahl = auswahl.filter((v, i) => i < 3 || v.a >= grenze).slice(0, 12);
   const eigenes = berufe[kennung].w;
   const vergeben = new Set();
-  const nimm = v => (v && vergeben.add(v.k), v ?? null);
-  const frei = () => auswahl.filter(v => !vergeben.has(v.k));
+  const nimm = v => (v && vergeben.add(v), v ?? null);
+  // Berufe mit demselben Kompetenzprofil (etwa zwei Fachpflegen) wären zweimal derselbe Vorschlag.
+  const profil = v => String([v.g, v.n]);
+  const frei = () =>
+    auswahl.filter(v => ![...vergeben].some(x => x.k === v.k || (v.g && profil(x) === profil(v))));
 
   const nah = nimm(auswahl[0]);
   const gehalt = nimm(
