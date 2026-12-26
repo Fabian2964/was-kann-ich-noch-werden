@@ -48,7 +48,7 @@ DATEIEN = {
 }
 
 
-def hole(url, wartezeiten=(20, 60, 180, 300)):
+def hole(url, wartezeiten=(60, 180, 300, 600, 900)):
     """Lädt eine Adresse. Die BA begrenzt Zugriffe (HTTP 429), deshalb lange Pausen."""
     for pause in (*wartezeiten, None):
         try:
@@ -82,7 +82,7 @@ def lade_dateien():
     for name, (seite, muster) in DATEIEN.items():
         if seite not in seiten:
             seiten[seite] = hole(seite).decode("utf-8", "replace")
-            time.sleep(3)
+            time.sleep(15)
         url = neuester_link(seiten[seite], muster, seite)
         ziel = CACHE / (name + Path(urllib.parse.urlparse(url).path).suffix)
         # „Aktuell“ behält seine Adresse bei neuem Inhalt und wird immer neu geholt.
@@ -94,7 +94,7 @@ def lade_dateien():
                 raise RuntimeError(f"{name}: keine Excel- oder ZIP-Datei erhalten")
             ziel.write_bytes(inhalt)
             print(f"{name}: {len(inhalt)} Bytes")
-            time.sleep(8)
+            time.sleep(45)
         stand[name] = {"url": url, "datei": ziel.name, "abruf": dt.date.today().isoformat()}
         datei.write_text(json.dumps(stand, ensure_ascii=False, indent=1))
 
