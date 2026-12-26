@@ -4,8 +4,6 @@ on:
   push:
     branches-ignore: [main]
     paths: [skripte/laden.py, skripte/bauen.py, .github/workflows/pruefen-quellen.yml]
-  schedule:
-    - cron: "41 5 1 * *" # am Monatsersten
   workflow_dispatch:
 
 permissions:
