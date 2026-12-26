@@ -27,7 +27,7 @@ python -m http.server -d docs
 
 ## Aktuell halten
 
-Jeden Montag sucht GitHub Actions auf den Seiten der Bundesagentur für Arbeit (BA) und von Destatis die neuesten Dateien, baut die Daten, prüft sie, checkt sie ein und veröffentlicht. Bricht ein Schritt ab, bleibt die letzte geprüfte Fassung online und GitHub meldet den Fehler per Mail. Sind Hauptdaten älter als erlaubt, warnt die Seite außerdem selbst.
+Einen Zeitplan gibt es nicht, neue Zahlen kommen nur per Handstart: in GitHub unter Actions den Lauf „Daten aktualisieren und veröffentlichen“ öffnen, „Run workflow“ wählen und den Zweig `main` einstellen. Der Lauf sucht auf den Seiten der Bundesagentur für Arbeit (BA) und von Destatis die neuesten Dateien, baut die Daten, prüft sie, checkt sie ein und veröffentlicht. Bricht ein Schritt ab, bleibt die letzte geprüfte Fassung online. Sind Hauptdaten älter als erlaubt, warnt die Seite selbst. Am schnellsten veralten die Arbeitsmarktzahlen: nach drei Monaten.
 
 Abgebrochen wird, wenn sich der Aufbau einer Quelle ändert, eine Anzahl um mehr als 10 Prozent sinkt, ein Stand älter wird als zuvor oder Hauptdaten ihr Höchstalter überschreiten. Was von Hand zu prüfen ist, steht in [`docs/werte-aktualisieren.md`](docs/werte-aktualisieren.md).
 
@@ -41,7 +41,7 @@ Abgebrochen wird, wenn sich der Aufbau einer Quelle ändert, eine Anzahl um mehr
 | BA, Entgelt, Tabelle 8.4 | Median je Berufsfeld, Land und Kreis | Excel, 4 MB | jährlich | Quellenangabe |
 | BA, berufliche Mobilität | Berufswechsel Arbeitsloser | Excel, 4,5 MB | jährlich | Quellenangabe |
 | BA, Klassifikation der Berufe | Namen, 18.900 Titel, Umsteigeschlüssel zu ISCO-08 | 3 Excel-Dateien | bei Änderung | Quellenangabe |
-| EU-Kommission, ESCO | Kompetenzen von 2.938 Berufen | Schnittstelle | alle 90 Tage neu | Beschluss 2011/833/EU |
+| EU-Kommission, ESCO | Kompetenzen von 2.938 Berufen | Schnittstelle | beim Lauf, wenn älter als 90 Tage | Beschluss 2011/833/EU |
 | ILO, Working Paper 140 | KI-Betroffenheit von 427 ISCO-Berufen | HTML-Tabelle | unregelmäßig | CC BY 4.0 |
 
 Die BA begrenzt schnelle Zugriffe (HTTP 429). `laden.py` lädt deshalb nacheinander und mit Pausen.
